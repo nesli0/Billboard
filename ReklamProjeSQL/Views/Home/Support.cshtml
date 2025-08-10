@@ -1,0 +1,70 @@
+﻿@{
+    ViewBag.Title = "Support";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #0f172a;
+        color: #e0e7ff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .support-wrapper {
+        max-width: 700px;
+        margin: 4rem auto;
+        padding: 2.5rem 2rem;
+        background: linear-gradient(135deg, #1e3a8a, #2563eb);
+        border-radius: 1rem;
+        box-shadow: 0 8px 30px rgba(37, 99, 235, 0.6);
+        text-align: center;
+        user-select: none;
+        transition: transform 0.3s ease;
+    }
+
+        .support-wrapper:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.8);
+        }
+
+        .support-wrapper h2 {
+            font-weight: 800;
+            color: #fb923c;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            user-select: none;
+        }
+
+        .support-wrapper p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 1.3rem;
+            color: #cbd5e1;
+        }
+
+        .support-wrapper a {
+            color: #60a5fa;
+            font-weight: 700;
+            font-size: 1.4rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+            .support-wrapper a:hover {
+                color: #fb923c;
+                text-decoration: underline;
+            }
+</style>
+
+<div class="support-wrapper">
+    <h2>📞 Support</h2>
+
+    <p>For any questions, issues or feedback, feel free to contact us via email:</p>
+
+    <p>
+        📧 <a href="mailto:support@billboardify.com">support@billboardify.com</a>
+    </p>
+
+    <p>Our team usually replies within <strong>24 hours</strong>. Thank you for using <strong>Billboardify</strong>!</p>
+</div>

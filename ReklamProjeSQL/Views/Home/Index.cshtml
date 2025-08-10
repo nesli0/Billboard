@@ -1,0 +1,564 @@
+﻿@model ReklamProjeSQL.Models.HomeIndexViewModel
+
+@{
+    ViewBag.Title = "Billboardify";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #f9fafc;
+        font-family: 'Poppins', sans-serif;
+        color: #212529;
+    }
+
+    .fade-in {
+        animation: smoothFadeIn 0.8s ease-in-out forwards;
+    }
+
+    @@keyframes smoothFadeIn {
+        0% {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .carousel-wrapper {
+        background-color: #fff7ed; /* Açık turuncuya yakın */
+        border-radius: 24px;
+        padding: 40px 24px;
+        box-shadow: 0 6px 24px rgba(249, 115, 22, 0.15); /* Turuncu gölge */
+        position: relative;
+    }
+
+    .carousel-inner {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .carousel-item {
+        position: absolute;
+        width: 100%;
+        top: 0;
+        left: 0;
+        display: none;
+        opacity: 0;
+        transform: translateX(100%);
+        transition: transform 0.7s ease-in-out, opacity 0.7s ease-in-out;
+        z-index: 0;
+    }
+
+        .carousel-item.active {
+            position: relative;
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 1;
+        }
+
+        .carousel-item .card {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border-radius: 1rem;
+            box-shadow: 0 6px 16px rgba(249, 115, 22, 0.15);
+            border: none;
+        }
+
+            .carousel-item .card:hover {
+                transform: scale(1.04);
+                box-shadow: 0 12px 28px rgba(249, 115, 22, 0.35);
+            }
+
+    .card-title,
+    .card-text strong {
+        color: #f97316; /* Turuncu canlı */
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 44px;
+        height: 44px;
+        background-color: #f97316; /* Turuncu */
+        border-radius: 50%;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.85;
+        transition: opacity 0.3s ease;
+    }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            opacity: 1;
+            background-color: #fb923c;
+        }
+
+    .modal-content {
+        background-color: #ffffff;
+        border-radius: 16px;
+        border: 1px solid #f97316;
+        box-shadow: 0 8px 24px rgba(249, 115, 22, 0.25);
+    }
+
+    .form-control {
+        border-radius: 12px;
+        background-color: #ffffff;
+        color: #212529;
+        border: 1.5px solid #f97316;
+        transition: border-color 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #fb923c;
+            box-shadow: 0 0 8px rgba(251, 146, 60, 0.5);
+            outline: none;
+        }
+
+    .btn-outline-primary {
+        border-radius: 12px;
+        border-color: #f97316;
+        color: #f97316;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-primary:hover {
+            background-color: #f97316;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(249, 115, 22, 0.4);
+        }
+
+    .btn-primary,
+    .btn-success {
+        border-radius: 12px;
+        background-color: #f97316;
+        border: none;
+        font-weight: 600;
+        box-shadow: 0 6px 15px rgba(249, 115, 22, 0.3);
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-primary:hover,
+        .btn-success:hover {
+            background-color: #fb923c;
+            box-shadow: 0 10px 28px rgba(251, 146, 60, 0.5);
+        }
+
+    .how-it-works {
+        background-color: #fff7ed;
+        border-radius: 24px;
+        padding: 40px 24px;
+        box-shadow: 0 6px 20px rgba(249, 115, 22, 0.15);
+    }
+
+        .how-it-works h2 {
+            font-weight: 700;
+            color: #f97316;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .how-it-works h5 {
+            font-weight: 600;
+            color: #f97316;
+        }
+
+    .hero-section a.btn {
+        border-radius: 12px;
+        padding: 12px 24px;
+        background-color: #fff7ed;
+        transition: background-color 0.3s ease;
+        font-weight: 600;
+    }
+
+        .hero-section a.btn:hover {
+            background-color: #fb923c;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(251, 146, 60, 0.6);
+        }
+
+    footer {
+        background-color: #fff7ed;
+        color: #495057;
+        padding: 3rem 0;
+        font-size: 0.95rem;
+        border-top: 1px solid #dee2e6;
+    }
+
+        footer h5,
+        footer h6 {
+            color: #212529;
+            font-weight: 600;
+        }
+
+        footer a {
+            color: #f97316;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+            footer a:hover {
+                color: #fb923c;
+                text-decoration: underline;
+            }
+
+    .fade-in-left {
+        opacity: 0;
+        transform: translateX(-50px);
+        transition: all 0.7s ease;
+    }
+
+    .fade-in-right {
+        opacity: 0;
+        transform: translateX(50px);
+        transition: all 0.7s ease;
+    }
+
+        .fade-in-left.appear,
+        .fade-in-right.appear {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+    .carousel-item {
+        opacity: 0;
+        transform: translateY(40px);
+        animation: fadeInUp 0.8s forwards;
+    }
+
+    @@keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    #map {
+        height: 500px;
+        width: 100%;
+    }
+</style>
+<section id="billboards">
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger text-center">@ViewBag.Error</div>
+    }
+
+    @if (Model.AvailableBillboards != null && Model.AvailableBillboards.Any())
+    {
+        <div class="container mt-5 carousel-wrapper fade-in-left">
+            <h4 class="text-center mb-4">🕿️ Available Billboards</h4>
+            <div id="billboardSlider" class="carousel slide carousel-fade" data-ride="carousel" data-interval="4000">
+                <div class="carousel-inner">
+                    @{
+                        int groupSize = 3;
+                        int total = Model.AvailableBillboards.Count;
+                        for (int i = 0; i < total; i += groupSize)
+                        {
+                            var group = Model.AvailableBillboards.Skip(i).Take(groupSize).ToList();
+                            var isActive = (i == 0) ? "active" : "";
+                            <div class="carousel-item @isActive">
+                                <div class="row justify-content-center">
+                                    @foreach (var board in group)
+                                    {
+                                        <div class="col-md-4">
+                                            <div class="card mb-3 h-100">
+                                                <img src="@board.ImageUrl" class="card-img-top" alt="Billboard Image" />
+                                                <div class="card-body">
+                                                    <h5 class="card-title">@board.Location</h5>
+                                                    <p class="card-text">
+                                                        <strong>Neighborhood:</strong> @board.Neighborhood<br />
+                                                        <strong>Dimensions:</strong> @board.Width m x @board.Height m<br />
+                                                        <strong>Price:</strong> ₺@board.Price / day
+                                                    </p>
+                                                    @if (Session["User"] != null)
+                                                    {
+                                                        <a href="@Url.Action("Details", "Billboard", new { id = board.Id })" class="btn btn-outline-primary btn-sm">View Details</a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a href="#" class="btn btn-outline-primary btn-sm" data-toggle="modal" data-target="#authModal" onclick="openLoginTab()">View Details</a>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+                <a class="carousel-control-prev" href="#billboardSlider" role="button" data-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </a>
+                <a class="carousel-control-next" href="#billboardSlider" role="button" data-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </a>
+            </div>
+        </div>
+    }
+</section>
+
+
+
+<br />
+<br />
+
+<section class="how-it-works p-5 fade-in-right">
+    <div class="container">
+        <h2 class="text-center mb-5">📍 How Billboardify Works</h2>
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <div class="mb-4 d-flex">
+                    <div class="step-number me-3">
+                        <span class="badge rounded-circle text-white fs-5" style="background-color: #1a1a1a;">1</span>
+                    </div>
+                    <div>
+                        <h5>Select Location</h5>
+                        <p>
+                            Choose the neighborhood where you want your ad to appear. Browse all
+                            available billboards on the map or list.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mb-4 d-flex">
+                    <div class="step-number me-3">
+                        <span class="badge rounded-circle text-white fs-5" style="background-color: #1a1a1a;">2</span>
+                    </div>
+                    <div>
+                        <h5>Set Duration & Budget</h5>
+                        <p>
+                            Select the duration (daily, weekly, monthly) for your ad. Plan your
+                            budget based on neighborhood rates.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mb-4 d-flex">
+                    <div class="step-number me-3">
+                        <span class="badge rounded-circle text-white fs-5" style="background-color: #1a1a1a;">3</span>
+                    </div>
+                    <div>
+                        <h5>Upload Design</h5>
+                        <p>
+                            Upload your ad design to the system. Make sure it fits the
+                            dimensions of the selected billboard.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mb-4 d-flex">
+                    <div class="step-number me-3">
+                        <span class="badge rounded-circle text-white fs-5" style="background-color: #1a1a1a;">4</span>
+                    </div>
+                    <div>
+                        <h5>Await Approval</h5>
+                        <p>
+                            Your ad goes live after admin approval. You can track billboard status
+                            and remaining time.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="hero-section">
+    <a href="#billboards" class="btn text-white mt-3" style="background-color: #1a1a1a;" id="scrollToBillboards">
+        🧭 View Available Billboards
+    </a>
+</div>
+<br>
+<div id="map" style="height: 600px; width: 100%; margin-top: 30px;"></div>
+
+
+<footer class="mt-5 pt-5 pb-4" >
+    <div class="container text-md-left">
+        <div class="row text-md-left">
+            <!-- Logo & Address -->
+            <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+                <h5 class="mb-4 fw-bold text-uppercase " style="color: #f97316">BILLBOARDIFY</h5>
+                <p class="text-decoration-none" style="color: #000000;">
+                    <i class="fas fa-map-marker-alt me-2 " style="color: #f97316"></i> Istanbul, Turkey
+                </p>
+                <p class="text-decoration-none" style="color: #000000;">
+                    <i class="fas fa-envelope me-2 " style="color: #f97316"></i> info@billboardify.com
+                </p>
+                <p class="text-decoration-none" style="color: #000000;">
+                    <i class="fas fa-phone me-2 " style="color: #f97316"></i> +90 212 000 00 00
+                </p>
+            </div>
+
+            <!-- Company -->
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+                <h6 class="text-uppercase mb-4 " style="color: #f97316">COMPANY</h6>
+                <p><a href="/Home/About" class="text-decoration-none" style="color: #000000;">About Us</a></p>
+                <p><a href="https://www.linkedin.com/in/neslihan-keskin-b5b028299" class="text-decoration-none" style="color: #000000;">Careers</a></p>
+                <p><a href="/Home/Privacy" class="text-decoration-none" style="color: #000000;">Privacy Policy</a> </p>
+            </div>
+
+            <!-- Product -->
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+                <h6 class="text-uppercase mb-4 " style="color: #f97316">PRODUCT</h6>
+                <p><a href="/Customer/AvailableBillboards" class="text-decoration-none" style="color: #000000;">Billboards</a></p>
+                <p><a href="/Customer/AvailableBillboards" class="text-decoration-none" style="color: #000000;">Pricing</a></p>
+                <p><a href="#" class="text-decoration-none" style="color: #000000;" data-toggle="modal" data-target="#authModal" onclick="openRegisterTab()">Create Account</a></p>
+
+
+            </div>
+
+            <!-- Help -->
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+                <h6 class="text-uppercase mb-4 " style="color: #f97316">HELP</h6>
+                <p><a href="/Home/FAQ" class="text-decoration-none" style="color: #000000;">FAQ</a></p>
+                <p><a href="/Home/Support" class="text-decoration-none" style="color: #000000;">Support</a></p>
+            </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="row mt-4">
+            <div class="col text-center">
+                <h6 class="text-uppercase mb-3" style="color: #495057;">Follow Us</h6>
+                <a href="https://x.com/elonmusk" class=" me-3 fs-4"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.facebook.com/atukurumsal/?locale=tr_TR" class=" me-3 fs-4"><i class="fab fa-facebook-f" style="color: #f97316"></i></a>
+                <a href="https://www.linkedin.com/in/neslihan-keskin-b5b028299?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class=" me-3 fs-4"><i class="fab fa-linkedin-in"style="color: #f97316"></i></a>
+                <a href="https://www.instagram.com/n.e.s0?igsh=ZGhvcHR6angweXQ2" class=" fs-4"><i class="fab fa-instagram" style="color: #f97316"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // View'den login durumu alınıyor
+        var isLoggedIn = @(Session["User"] != null ? "true" : "false");
+
+        $(document).on('hidden.bs.modal', '.modal', function () {
+            $('body').removeClass('modal-open');
+            $('.modal-backdrop').remove();
+        });
+
+        $(document).ready(function () {
+            $('#registerEmail').on('input', function () {
+                var email = $(this).val();
+                if (email.length > 3) {
+                    $.ajax({
+                        url: '@Url.Action("CheckEmail", "Auth")',
+                        type: 'GET',
+                        data: { email: email },
+                        success: function (response) {
+                            if (response.exists) {
+                                $('#emailWarning').removeClass('d-none');
+                            } else {
+                                $('#emailWarning').addClass('d-none');
+                            }
+                            toggleRegisterButton();
+                        }
+                    });
+                } else {
+                    $('#emailWarning').addClass('d-none');
+                    toggleRegisterButton();
+                }
+            });
+
+            $('#firstName, #lastName, #registerPassword').on('input', toggleRegisterButton);
+
+            @if (ViewBag.Error != null)
+            {
+                <text>$('#authModal').modal('show');</text>
+            }
+            @if (TempData["LoginError"] != null)
+            {
+                <text>
+                    $('#authModal').modal('show');
+                    $('#authModalLabel').text('Login');
+                    $('#register-tab').removeClass('active show');
+                    $('#login-tab').addClass('active');
+                    $('#registerPanel').removeClass('active show');
+                    $('#loginPanel').addClass('active show');
+                    alert('@TempData["LoginError"]');
+                </text>
+            }
+            @if (TempData["Success"] != null)
+            {
+                <text>
+                    $('#authModal').modal('show');
+                    $('#authModalLabel').text('Login');
+                    $('#register-tab').removeClass('active show');
+                    $('#login-tab').addClass('active');
+                    $('#registerPanel').removeClass('active show');
+                    $('#loginPanel').addClass('active show');
+                    alert('@TempData["Success"]');
+                </text>
+            }
+        });
+
+        function openLoginTab() {
+            $('#authModal').modal('show');
+            $('#authModalLabel').text('Login');
+            $('#register-tab').removeClass('active show');
+            $('#login-tab').addClass('active');
+            $('#registerPanel').removeClass('active show');
+            $('#loginPanel').addClass('active show');
+        }
+
+        function toggleRegisterButton() {
+            var email = $('#registerEmail').val();
+            var password = $('#registerPassword').val();
+            var firstName = $('#firstName').val();
+            var lastName = $('#lastName').val();
+            var warningVisible = !$('#emailWarning').hasClass('d-none');
+
+            if (email.length > 3 &&
+                password.length > 3 &&
+                firstName.length > 0 &&
+                lastName.length > 0 &&
+                !warningVisible) {
+                $('#registerBtn').prop('disabled', false);
+            } else {
+                $('#registerBtn').prop('disabled', true);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll('.fade-in-left, .fade-in-right').forEach(el => {
+                el.classList.add('appear');
+            });
+        });
+
+        // Harita ve billboardlar
+        var mapBillboards = @Html.Raw(Json.Encode(Model.MapBillboards));
+        var map = L.map('map').setView([39.92077, 32.85411], 6);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        mapBillboards.forEach(function (pano) {
+            if (pano.Latitude != null && pano.Longitude != null) {
+                var marker = L.marker([pano.Latitude, pano.Longitude]).addTo(map);
+                marker.bindPopup("<b>" + pano.Location + "</b><br><a href='#' onclick='handleBillboardClick(" + pano.Id + ")'>View Details</a>");
+            }
+        });
+
+        // Tıklanınca login kontrolü yapan fonksiyon
+        function handleBillboardClick(billboardId) {
+            if (isLoggedIn === true || isLoggedIn === "true") {
+                window.location.href = '/Billboard/Details/' + billboardId;
+            } else {
+                openLoginTab();
+            }
+        }
+    </script>
+}
+

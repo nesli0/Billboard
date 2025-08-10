@@ -1,0 +1,228 @@
+﻿@model List<ReklamProjeSQL.Models.Rental>
+
+@{
+    ViewBag.Title = "My Rented Billboards";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .rentals-container {
+        max-width: 1000px;
+        margin: 50px auto;
+        background-color: #ffffff;
+        border-radius: 20px;
+        padding: 30px 40px;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+        animation: fadeIn 0.8s ease-in-out forwards;
+    }
+
+    @@keyframes fadeIn {
+        0% {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .rental-card {
+        border: 1px solid #dee2e6;
+        border-radius: 18px;
+        padding: 20px;
+        margin-bottom: 25px;
+        background-color: #ffffff;
+        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .rental-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+        }
+
+    .image-wrapper {
+        border-radius: 14px;
+        overflow: hidden;
+        position: relative;
+        height: 180px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+        .image-wrapper img:first-child {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .image-wrapper img:last-child {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: calc(100% - 20px);
+            height: calc(100% - 20px);
+            object-fit: contain;
+            background-color: rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            transition: filter 0.3s ease;
+        }
+
+            .image-wrapper img:last-child:hover {
+                filter: drop-shadow(0 0 15px rgba(251, 146, 60, 0.6));
+            }
+
+    .rental-card h5 {
+        color: #0d6efd;
+        font-weight: 700;
+        margin-bottom: 12px;
+        font-size: 1.25rem;
+    }
+
+    .rental-card p {
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 500;
+        font-size: 1rem;
+    }
+
+    .badge-status {
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        padding: 6px 12px;
+        display: inline-block;
+        text-transform: uppercase;
+        color: #fff;
+        user-select: none;
+    }
+
+        .badge-status.pending {
+            background-color: #f97316; /* Turuncu */
+        }
+
+        .badge-status.approved {
+            background-color: #198754; /* Yeşil */
+        }
+
+        .badge-status.rejected {
+            background-color: #dc3545; /* Kırmızı */
+        }
+
+    .btn-cancel {
+        background-color: #f97316;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 0;
+        font-size: 1rem;
+        font-weight: 700;
+        width: 100%;
+        transition: background-color 0.3s ease;
+        margin-top: 15px;
+        user-select: none;
+    }
+
+        .btn-cancel:hover {
+            background-color: #fb923c;
+        }
+
+    @@media (max-width: 768px) {
+        .rental-card {
+            padding: 18px;
+        }
+
+        .image-wrapper {
+            height: 150px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .rental-card h5 {
+            font-size: 1.1rem;
+        }
+
+        .rental-card p {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+
+<div class="container rentals-container">
+    <h2 class="mb-4 text-center">📋 My Rented Billboards</h2>
+    @{
+        var aktifKiralamalar = Model.Where(r => r.Status.ToLower() != "cancelledbyuser").ToList();
+    }
+    @if (!aktifKiralamalar.Any())
+    {
+        <div class="alert alert-info text-center">
+            You have no current rentals.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var rental in Model.Where(r => r.Status.ToLower() != "cancelledbyuser"))
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="rental-card">
+                        <!-- Görsel Alanı -->
+                        <div class="image-wrapper position-relative mb-3" style="border-radius: 10px; overflow: hidden;">
+                            <img src="@rental.Billboard.ImageUrl" alt="Billboard" class="img-fluid w-100" style="object-fit: cover;" />
+                            @if (!string.IsNullOrEmpty(rental.AdImagePath))
+                            {
+                                <img src="@rental.AdImagePath"
+                                     alt="Ad Image"
+                                     class="position-absolute top-0 start-0 w-100 h-100"
+                                     style="object-fit: contain; background-color: rgba(255,255,255,0.2);" />
+                            }
+                        </div>
+
+                        <h5>@rental.Billboard.Location</h5>
+                        <p><strong>Neighborhood:</strong> @rental.Billboard.Neighborhood</p>
+                        <p><strong>Dimensions:</strong> @String.Format("{0:0.##}m × {1:0.##}m", rental.Billboard?.Width, rental.Billboard?.Height)</p>
+                        <p><strong>Start Date:</strong> @rental.StartDate.ToString("yyyy-MM-dd")</p>
+                        <p><strong>End Date:</strong> @rental.EndDate.ToString("yyyy-MM-dd")</p>
+                        <p><strong>Total Price:</strong> @String.Format("₺{0:0.00}", rental.TotalPrice)</p>
+
+                        @{
+                            var statusLower = (rental.Status ?? "").ToLower();
+                            string badgeClass;
+                            switch (statusLower)
+                            {
+                                case "approved": badgeClass = "approved"; break;
+                                case "rejected": badgeClass = "rejected"; break;
+                                default: badgeClass = "pending"; break;
+                            }
+                        }
+                        <p>
+                            <span class="badge-status @badgeClass">@rental.Status</span>
+                        </p>
+                        <br />
+                        @if (rental.Status.ToLower() == "waiting")
+                        {
+                            <form action="@Url.Action("CancelRental", "Customer")" method="post" onsubmit="return confirm('Are you sure you want to cancel this rental?');">
+                                <input type="hidden" name="id" value="@rental.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm w-100">Cancel Rental</button>
+                            </form>
+                        }
+                       
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+
+

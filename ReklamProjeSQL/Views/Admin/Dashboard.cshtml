@@ -1,0 +1,480 @@
+﻿@model ReklamProjeSQL.Models.ListViewModel
+@{
+    ViewBag.Title = "Billboardify";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="container mt-4 mb-5">
+    <style>
+        body {
+            background-color: #f5f8fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+
+
+        main.container {
+            max-width: 1200px;
+        }
+
+        h2.section-title {
+            font-weight: 700;
+            color: #2a5298;
+            border-left: 5px solid #f97316;
+            padding-left: 10px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        table.table {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+            table.table thead {
+                background-color: #2a5298;
+                color: white;
+            }
+
+            table.table tbody tr:hover {
+                background-color: #f0f4ff;
+                cursor: pointer;
+            }
+
+            table.table td, table.table th {
+                vertical-align: middle;
+            }
+
+        .btn-primary {
+            background-color: #1e3c72;
+            border-color: #1e3c72;
+            transition: background-color 0.3s ease;
+        }
+
+            .btn-primary:hover {
+                background-color: #163159;
+                border-color: #163159;
+            }
+
+        .btn-success {
+            background-color: #16a34a;
+            border-color: #16a34a;
+        }
+
+            .btn-success:hover {
+                background-color: #0e7f32;
+                border-color: #0e7f32;
+            }
+
+        .btn-warning {
+            background-color: #f97316;
+            border-color: #f97316;
+            color: white;
+        }
+
+            .btn-warning:hover {
+                background-color: #c75a0e;
+                border-color: #c75a0e;
+                color: white;
+            }
+
+        .btn-danger {
+            background-color: #dc2626;
+            border-color: #dc2626;
+        }
+
+            .btn-danger:hover {
+                background-color: #a21b1b;
+                border-color: #a21b1b;
+            }
+
+        .btn-icon {
+            padding: 0.25rem 0.5rem;
+            font-size: 1rem;
+        }
+
+        .status-pill {
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            padding: 0.25rem 1rem;
+            display: inline-block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .modal-header {
+            background-color: #2a5298;
+            color: white;
+            border-bottom: none;
+        }
+
+        .modal-footer {
+            border-top: none;
+        }
+
+        @@media (max-width: 768px) {
+            table.table thead {
+                display: none;
+            }
+
+            table.table tbody td {
+                display: block;
+                width: 100%;
+                text-align: right;
+                padding-left: 50%;
+                position: relative;
+            }
+
+                table.table tbody td::before {
+                    content: attr(data-label);
+                    position: absolute;
+                    left: 15px;
+                    width: 45%;
+                    padding-left: 15px;
+                    font-weight: 600;
+                    text-align: left;
+                    color: #2a5298;
+                }
+
+            table.table tbody tr {
+                margin-bottom: 1rem;
+                border-bottom: 2px solid #2a5298;
+                display: block;
+            }
+        }
+        .badge-status {
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            display: inline-block;
+            text-transform: uppercase;
+            color: #fff;
+            user-select: none;
+        }
+
+        .badge-status.approved {
+            background-color: #198754;
+            color: white;
+        }
+
+        .badge-status.rejected {
+            background-color: #dc3545;
+            color: white;
+        }
+        .badge-status.cancelledbyuser {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .badge-status.pending {
+            background-color: #ffc107;
+            color: black;
+        }
+    </style>
+    </head>
+    <body>
+
+
+        <main class="container mt-4 mb-5">
+
+            <!-- Billboards Section -->
+            <section id="billboardsSection" class="mb-5">
+                <h2 class="section-title">Billboards</h2>
+                <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#addBillboardModal">
+                    <i class="bi bi-plus-circle me-1"></i> New Billboard
+                </button>
+
+                <table class="table table-bordered table-hover shadow-sm rounded">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Location</th>
+                            <th>Neighborhood</th>
+                            <th>Width (m)</th>
+                            <th>Height (m)</th>
+                            <th>Status</th>
+                            <th>Price (per day ₺)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model?.Billboards != null)
+                        {
+                            foreach (var board in Model.Billboards)
+                            {
+                                <tr>
+                                    <td data-label="ID">@board.Id</td>
+                                    <td data-label="Location">@board.Location</td>
+                                    <td data-label="Neighborhood">@board.Neighborhood</td>
+                                    <td data-label="Width">@board.Width</td>
+                                    <td data-label="Height">@board.Height</td>
+                                    <td data-label="Status">
+                                        <span class="status-pill" style="background-color:@(
+                                        board.Status.ToLower() == "occupied" ? "#dc2626" :
+                                        board.Status.ToLower() == "available" ? "#16a34a" : "#6b7280"
+                                    );">
+                                            @board.Status
+                                        </span>
+                                    </td>
+                                    <td data-label="Price">@String.Format("{0:C}", board.Price)</td>
+                                    <td data-label="Actions">
+                                        <a class="btn btn-primary btn-icon" title="Edit" href="@Url.Action("EditBillboard", "Admin", new { id = board.Id })">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <form action="@Url.Action("DeleteBillboard", "Admin")" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this billboard?');">
+                                            <input type="hidden" name="id" value="@board.Id" />
+                                            <button type="submit" class="btn btn-danger btn-icon" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted">No billboards found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Users Section -->
+            <section id="usersSection" class="mb-5">
+                <h2 class="section-title">Users</h2>
+                <table class="table table-striped table-hover shadow-sm rounded">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Email</th>
+                            <th>Password</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model?.Users != null)
+                        {
+                            foreach (var user in Model.Users)
+                            {
+
+                                if (user.UserType?.ToLower() != "admin")
+                                {
+                                    <tr>
+                                        <td data-label="ID">@user.Id</td>
+                                        <td data-label="First Name">@user.FirstName</td>
+                                        <td data-label="Last Name">@user.LastName</td>
+                                        <td data-label="Phone">@user.Phone</td>
+                                        <td data-label="Address">@user.Address</td>
+                                        <td data-label="Email">@user.Email</td>
+                                        <td data-label="Password">@user.Password</td>
+                                        <td data-label="Actions">
+                                            <a class="btn btn-primary btn-icon" title="Edit" href="@Url.Action("EditUser", "Admin", new { id = user.Id })">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+                                            <form action="@Url.Action("DeleteUser", "Admin")" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                                <input type="hidden" name="id" value="@user.Id" />
+                                                <button type="submit" class="btn btn-danger btn-icon" title="Delete">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted">No users found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Rentals Section -->
+            <section id="rentalsSection" class="mb-5">
+                <h2 class="section-title">Rentals</h2>
+                <table class="table table-bordered table-hover shadow-sm rounded">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Billboard Location</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Price (₺)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model?.Rentals != null && Model.Rentals.Any())
+                        {
+                            foreach (var rental in Model.Rentals)
+                            {
+                                <tr>
+                                    <td data-label="User">@rental.User.FirstName @rental.User.LastName</td>
+                                    <td data-label="Billboard">@rental.Billboard.Location</td>
+                                    <td data-label="Start Date">@rental.StartDate.ToString("yyyy-MM-dd")</td>
+                                    <td data-label="End Date">@rental.EndDate.ToString("yyyy-MM-dd")</td>
+                                    <td data-label="Total Price">@String.Format("{0:C}", rental.TotalPrice)</td>
+                                    <td data-label="Status">
+                                        @{
+                                            var statusLower = (rental.Status ?? "").ToLower();
+                                            string badgeClass;
+                                            switch (statusLower)
+                                            {
+                                                case "approved": badgeClass = "approved"; break;
+                                                case "rejected": badgeClass = "rejected"; break;
+                                                case "cancelledbyuser": badgeClass = "rejected"; break;
+                                                default: badgeClass = "pending"; break;
+                                            }
+                                        }
+                                        <span class="badge-status @badgeClass">@rental.Status</span>
+                                    </td>
+                                    <td data-label="Actions">
+                                        @if (rental.Status.ToLower() == "waiting")
+                                        {
+                                            <form action="@Url.Action("ApproveRental", "Admin")" method="post" class="d-inline">
+                                                <input type="hidden" name="id" value="@rental.Id" />
+                                                <button class="btn btn-success btn-sm btn-icon" type="submit" title="Approve">
+                                                    <i class="bi bi-check2-circle"></i>
+                                                </button>
+                                            </form>
+                                            <form action="@Url.Action("CancelRental", "Admin")" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to cancel this rental?');">
+                                                <input type="hidden" name="id" value="@rental.Id" />
+                                                <button class="btn btn-danger btn-sm btn-icon" type="submit" title="Cancel">
+                                                    <i class="bi bi-x-circle"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                        else if (rental.Status.ToLower() == "rejected" || rental.Status.ToLower() == "cancelledbyuser")
+                                        {
+                                            <form action="@Url.Action("DeleteRental", "Admin")" method="post" class="d-inline" onsubmit="return confirm('This rental is rejected. Are you sure you want to delete it permanently?');">
+                                                <input type="hidden" name="id" value="@rental.Id" />
+                                                <button class="btn btn-danger btn-sm btn-icon" type="submit" title="Delete">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No actions</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">No rentals found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+
+        <div class="modal fade" id="addBillboardModal" tabindex="-1" aria-labelledby="addBillboardLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <form action="@Url.Action("AddBillboard", "Admin")" method="post" class="modal-content needs-validation" enctype="multipart/form-data" novalidate>
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addBillboardLabel">
+                            <i class="bi bi-plus-circle me-2"></i> Add New Billboard
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="Location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="Location" name="Location" required />
+                            <div class="invalid-feedback">Please enter location.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="Neighborhood" class="form-label">Neighborhood</label>
+                            <input type="text" class="form-control" id="Neighborhood" name="Neighborhood" required />
+                            <div class="invalid-feedback">Please enter neighborhood.</div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <label for="Width" class="form-label">Width (m)</label>
+                                <input type="number" min="0" step="0.1" class="form-control" id="Width" name="Width" required />
+                                <div class="invalid-feedback">Please enter a valid width.</div>
+                            </div>
+                            <div class="col">
+                                <label for="Height" class="form-label">Height (m)</label>
+                                <input type="number" min="0" step="0.1" class="form-control" id="Height" name="Height" required />
+                                <div class="invalid-feedback">Please enter a valid height.</div>
+                            </div>
+                        </div>
+                        <div class="mb-3 mt-3">
+                            <label for="Status" class="form-label">Status</label>
+                            <select class="form-select" id="Status" name="Status" required>
+                                <option value="" selected disabled>Select</option>
+                                <option value="Available">Available</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Rented">Rented</option>
+                            </select>
+                            <div class="invalid-feedback">Please select status.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="Price" class="form-label">Price (₺/day)</label>
+                            <input type="number" min="0" step="0.01" class="form-control" id="Price" name="Price" required />
+                            <div class="invalid-feedback">Please enter price.</div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <label for="Latitude" class="form-label">Latitude</label>
+                                <input type="text" class="form-control" id="Latitude" name="Latitude" />
+                            </div>
+                            <div class="col">
+                                <label for="Longitude" class="form-label">Longitude</label>
+                                <input type="text" class="form-control" id="Longitude" name="Longitude" />
+                            </div>
+                        </div>
+                        <div class="mb-3 mt-3">
+                            <label for="ImageFile" class="form-label">Billboard Image</label>
+                            <input type="file" class="form-control" id="ImageFile" name="ImageFile" accept="image/*" required />
+                            <div class="form-text">Upload an image for the billboard.</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+</main>
+
+@section Scripts {
+    <script>
+        (function () {
+            'use strict'
+            const forms = document.querySelectorAll('.needs-validation')
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+}

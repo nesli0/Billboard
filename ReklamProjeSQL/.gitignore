@@ -1,0 +1,88 @@
+##--------------------------------
+## Visual Studio (C# .NET Framework MVC) + MSSQL
+##--------------------------------
+
+# Kullanıcıya özel dosyalar
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+*.vsconfig
+
+# Build klasörleri
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+# Visual Studio cache
+.vs/
+
+# Test sonuçları
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+# ASP.NET geçici dosyalar
+[Ww]eb[Tt]emp/
+[Tt]emp/
+App_Data/
+
+# Publish profilleri (FTP/Azure bilgileri olabilir)
+Properties/PublishProfiles/
+
+##--------------------------------
+## MSSQL veritabanı dosyaları
+##--------------------------------
+
+# Yerel MDF/LDF dosyaları
+*.mdf
+*.ldf
+
+# SQL Server yedek dosyaları
+*.bak
+*.trn
+*.backup
+
+##--------------------------------
+## Diğer gereksiz dosyalar
+##--------------------------------
+
+# Log dosyaları
+*.log
+
+# Geçici dosyalar
+*.tmp
+*.temp
+~$*
+
+# Yedek veya eski dosyalar
+*.old
+
+# Publish klasörleri
+publish/
+wwwroot/dist/
+wwwroot/node_modules/
+
+# JetBrains Rider
+.idea/
+
+# Gizli/Hassas dosyalar
+.env
+secrets.json
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db

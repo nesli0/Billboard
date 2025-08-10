@@ -1,0 +1,97 @@
+﻿@{
+    ViewBag.Title = "About Us";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #0f172a;
+        color: #e0e7ff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h2.text-primary {
+        font-weight: 900;
+        font-size: 2.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 3rem;
+        color: #fb923c !important;
+        user-select: none;
+    }
+
+    .card {
+        border-radius: 1rem;
+        background: linear-gradient(135deg, #1e40af, #3b82f6);
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.5);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+    }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(251, 146, 60, 0.7);
+        }
+
+    .card-img-top {
+        border-radius: 1rem 1rem 0 0;
+        max-height: 250px;
+        object-fit: cover;
+        filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+    }
+
+    .card-body {
+        background-color: #1e293b;
+        border-radius: 0 0 1rem 1rem;
+        padding: 1.5rem;
+        user-select: none;
+    }
+
+    .card-title {
+        color: #fbbf24;
+        font-weight: 700;
+        font-size: 1.25rem;
+        letter-spacing: 1px;
+        margin-bottom: 0;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <h2 class="text-center text-primary">Meet Our Team</h2>
+    <div class="row text-center g-4">
+        <div class="col-12 col-sm-6 col-md-3">
+            <div class="card shadow-lg">
+                <img src="~/images/nes.jpg" class="card-img-top" alt="Neslihan Keskin" />
+                <div class="card-body">
+                    <h5 class="card-title">Neslihan Keskin</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-3">
+            <div class="card shadow-lg">
+                <img src="~/images/efe.jpg" class="card-img-top" alt="Efeberk Zorlukol" />
+                <div class="card-body">
+                    <h5 class="card-title">Efeberk Zorlukol</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-3">
+            <div class="card shadow-lg">
+                <img src="~/images/ibo.jpg" class="card-img-top" alt="İbrahim Murat Han Topal" />
+                <div class="card-body">
+                    <h5 class="card-title">İbrahim Murat Han Topal</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-3">
+            <div class="card shadow-lg">
+                <img src="~/images/ouz.jpg" class="card-img-top" alt="Oğuzhan Erdoğan" />
+                <div class="card-body">
+                    <h5 class="card-title">Oğuzhan Erdoğan</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

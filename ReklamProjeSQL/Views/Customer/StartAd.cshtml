@@ -1,0 +1,112 @@
+﻿@{
+    ViewBag.Title = "Place an Ad";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+   
+
+    h2 {
+        color: #f97316;
+        font-weight: 800;
+        margin-bottom: 2.5rem;
+        user-select: none;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        animation: fadeInDown 0.8s ease forwards;
+    }
+
+    @@keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .list-group-item {
+        background: white;
+        border-radius: 15px;
+        margin-bottom: 1rem;
+        box-shadow: 0 6px 16px rgba(249, 115, 22, 0.15);
+        border: none;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .list-group-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 40px rgba(249, 115, 22, 0.35);
+    }
+
+    .list-group-item strong {
+        color: #f97316;
+        font-size: 1.2rem;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .list-group-item p {
+        font-size: 1rem;
+        color: #333333;
+        margin-bottom: 0;
+    }
+
+    .btn-primary {
+        background-color: #f97316;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 36px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        user-select: none;
+        display: inline-block;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: #fb923c;
+        box-shadow: 0 12px 30px rgba(251, 146, 60, 0.5);
+        outline: none;
+    }
+
+    body {
+        background-color: #f9fafc;
+        font-family: 'Poppins', sans-serif;
+        color: #212529;
+        padding-top: 80px;
+    }
+</style>
+
+<div class="container">
+    <h2>🧭 Advertising Steps</h2>
+
+    <ul class="list-group">
+        <li class="list-group-item">
+            <strong>1. Select a Billboard:</strong>
+            <p>Choose from available billboards using the map or a list. Decide on your display location.</p>
+        </li>
+        <li class="list-group-item">
+            <strong>2. Upload Your Ad Design:</strong>
+            <p>Upload your image or banner file in JPG, PNG, or PDF format via the system.</p>
+        </li>
+        <li class="list-group-item">
+            <strong>3. Choose Display Duration & Start Date:</strong>
+            <p>Select the duration (daily, weekly, or monthly) and your desired start date.</p>
+        </li>
+        <li class="list-group-item">
+            <strong>4. Payment & Confirmation:</strong>
+            <p>The total price will be displayed. After confirming, you will be redirected to the payment page.</p>
+        </li>
+    </ul>
+
+    <div class="text-center mt-4">
+        <a href="@Url.Action("AvailableBillboards", "Customer")" class="btn btn-primary">
+            🚀 Start Placing Ad
+        </a>
+    </div>
+</div>

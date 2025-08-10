@@ -1,0 +1,162 @@
+﻿@model ReklamProjeSQL.Models.User
+
+@{
+    ViewBag.Title = "Update Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .edit-container {
+        max-width: 700px;
+        margin: 50px auto;
+        background-color: #ffffff;
+        border-radius: 16px;
+        padding: 40px 40px 50px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+        animation: fadeInUp 0.7s ease forwards;
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .edit-container h2 {
+        font-weight: 700;
+        font-size: 28px;
+        color: #f97316; /* Turuncu vurgu rengi */
+        margin-bottom: 30px;
+        user-select: none;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #f97316; /* Turuncu vurgu */
+        box-shadow: 0 0 8px rgba(249, 115, 22, 0.4);
+        outline: none;
+    }
+
+    .btn-primary {
+        background-color: #f97316; /* Turuncu */
+        border: none;
+        border-radius: 12px;
+        padding: 12px 36px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        user-select: none;
+        display: block;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: #fb923c;
+        box-shadow: 0 12px 30px rgba(251, 146, 60, 0.5);
+        outline: none;
+    }
+</style>
+
+<div class="edit-container">
+    <h2>🔧 Update Profile</h2>
+    <form method="post" action="/Customer/ProfileEdit">
+        <input type="hidden" name="Id" value="@Model.Id" />
+
+        <div class="mb-3">
+            <label for="FirstName" class="form-label">First Name</label>
+            <input type="text"
+                   class="form-control"
+                   id="FirstName"
+                   name="FirstName"
+                   value="@Model.FirstName"
+                   required />
+        </div>
+
+        <div class="mb-3">
+            <label for="LastName" class="form-label">Last Name</label>
+            <input type="text"
+                   class="form-control"
+                   id="LastName"
+                   name="LastName"
+                   value="@Model.LastName"
+                   required />
+        </div>
+
+        <div class="mb-3">
+            <label for="Email" class="form-label">Email</label>
+            <input type="email"
+                   class="form-control"
+                   id="Email"
+                   name="Email"
+                   value="@Model.Email"
+                   required />
+        </div>
+
+        <div class="mb-3">
+            <label for="BirthDay" class="form-label">Date of Birth</label>
+            <input type="date"
+                   class="form-control"
+                   id="BirthDay"
+                   name="BirthDay"
+                   value="@(Model.BirthDay.HasValue ? Model.BirthDay.Value.ToString("yyyy-MM-dd") : "")"
+                   required />
+        </div>
+
+        <div class="mb-3">
+            <label for="Phone" class="form-label">Phone</label>
+            <input type="text"
+                   class="form-control"
+                   id="Phone"
+                   name="Phone"
+                   value="@Model.Phone"
+                   oninput="if(this.value.length > 11) this.value = this.value.slice(0,11);"
+                   onkeypress="if(this.value.length >= 11) return false;" />
+        </div>
+
+        <div class="mb-3">
+            <label for="Address" class="form-label">Address</label>
+            <input type="text"
+                   class="form-control"
+                   id="Address"
+                   name="Address"
+                   value="@Model.Address" />
+        </div>
+
+        <div class="mb-3">
+            <label for="Password" class="form-label">Password</label>
+            <input type="password"
+                   class="form-control"
+                   id="Password"
+                   name="Password"
+                   value="@Model.Password"
+                   required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+</div>

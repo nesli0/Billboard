@@ -1,0 +1,188 @@
+﻿@model List<ReklamProjeSQL.Models.Billboard>
+
+@{
+    ViewBag.Title = "Available Billboards";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f8f9fa;
+        color: #212529;
+        min-height: 100vh;
+    }
+
+    h2 {
+        font-weight: 700;
+        color: #fb923c; /* Turuncu ton */
+        margin-bottom: 2rem;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        user-select: none;
+    }
+
+    .card-custom {
+        background-color: #ffffff;
+        border-radius: 1rem;
+        border: none;
+        box-shadow: 0 8px 24px rgb(251 146 60 / 0.15);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .card-custom:hover {
+        transform: translateY(-12px) scale(1.03);
+        box-shadow: 0 15px 35px rgb(251 146 60 / 0.35);
+        z-index: 10;
+    }
+
+    .img-wrapper {
+        border-top-left-radius: 1rem;
+        border-top-right-radius: 1rem;
+        overflow: hidden;
+        height: 200px;
+        position: relative;
+    }
+
+    .img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .card-custom:hover .img-wrapper img {
+        transform: scale(1.1);
+    }
+
+    .card-body {
+        padding: 1.5rem 1.5rem 2rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .card-title {
+        font-weight: 700;
+        font-size: 1.4rem;
+        color: #f97316; /* Turuncu canlı */
+        margin-bottom: 0.75rem;
+        user-select: none;
+    }
+
+    .card-text {
+        font-size: 1rem;
+        color: #444;
+        flex-grow: 1;
+    }
+
+    .badge-available {
+        background-color: #16a34a !important;
+        font-weight: 600;
+        padding: 0.4em 0.8em;
+        border-radius: 30px;
+        user-select: none;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    .badge-occupied {
+        background-color: #dc2626 !important;
+        font-weight: 600;
+        padding: 0.4em 0.8em;
+        border-radius: 30px;
+        user-select: none;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    .btn-outline-primary {
+        border-color: #f97316;
+        color: #f97316;
+        font-weight: 600;
+        border-radius: 50px;
+        padding: 0.5rem 1.25rem;
+        transition: all 0.3s ease;
+        align-self: flex-start;
+        user-select: none;
+        box-shadow: 0 0 0 transparent;
+    }
+
+    .btn-outline-primary:hover {
+        background-color: #f97316;
+        color: #fff;
+        box-shadow: 0 4px 15px rgb(249 115 22 / 0.5);
+        text-decoration: none;
+    }
+
+    
+    @@media (max-width: 767.98px) {
+        .card-body {
+            padding: 1rem 1rem 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+        }
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <h2>🕿 Available Billboards</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center shadow-sm rounded">
+            No billboards are currently available.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var billboard in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-custom h-100 shadow-sm">
+                        <div class="img-wrapper">
+                            @if (!String.IsNullOrWhiteSpace(billboard.ImageUrl))
+                            {
+                                <img src="@billboard.ImageUrl" alt="@billboard.Location" />
+                            }
+                            else
+                            {
+                                <img src="~/images/placeholder.png" alt="No Image Available" />
+                            }
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">@billboard.Location</h5>
+                            <p class="card-text mb-3">
+                                <strong>Neighborhood:</strong> @billboard.Neighborhood<br />
+                                <strong>Dimensions:</strong> @String.Format("{0:0.##}m × {1:0.##}m", billboard.Width, billboard.Height)<br />
+                                <strong>Price:</strong> @String.Format("₺{0:0.00}", billboard.Price) per day<br />
+                                <strong>Status:</strong>
+                                @if (billboard.Status?.ToLower() == "available")
+                                {
+                                    <span class="badge badge-available">Available</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-occupied">Occupied</span>
+                                }
+                            </p>
+
+                            <a href="@Url.Action("Details", "Billboard", new { id = billboard.Id })"
+                               class="btn btn-outline-primary mt-auto">
+                                View Details <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
